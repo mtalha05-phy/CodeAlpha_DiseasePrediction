@@ -7,11 +7,18 @@ from patient data. It compares Logistic Regression, SVM, Random Forest and XGBoo
 
 **Educational use only. This is not a medical diagnosis tool.**
 
-## Features
-- Live risk gauge that updates as values change
-- Explanation of which values move the estimate
-- Adjustable alert threshold, batch CSV scoring and downloadable reports
+## 🚀 Live Demo
+[Launch Disease Prediction App](https://codealpha-disease-prediction.streamlit.app/)
 
+## ✨ Features
+- Prediction for three diseases.
+- Four ML algorithms: Logistic Regression, SVM, Random Forest, and XGBoost.
+- Interactive risk gauge and prediction explanations.
+- Adjustable classification threshold.
+- Batch CSV predictions and downloadable reports.
+
+## 🛠️ Technologies
+Python, Streamlit, Scikit-learn, XGBoost, Pandas, NumPy.
 ## Run
 Needs Python 3.10 or newer (developed on 3.12).
 
