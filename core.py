@@ -7,7 +7,7 @@ from sklearn.datasets import load_breast_cancer
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.impute import SimpleImputer
 from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import (accuracy_score, confusion_matrix, f1_score, precision_score,
+from sklearn.metrics import (accuracy_score, f1_score, precision_score,
                              recall_score, roc_auc_score)
 from sklearn.model_selection import StratifiedKFold, cross_val_score, train_test_split
 from sklearn.pipeline import make_pipeline
@@ -56,7 +56,7 @@ def train(disease):
     models = candidates()
     cv = {n: cross_val_score(m, X_train, y_train, cv=folds, scoring="roc_auc").mean()
           for n, m in models.items()}
-    rows, confusion = [], {}
+    rows, confusion = [], {}  # test probabilities per model
     for name, model in models.items():
         model.fit(X_train, y_train)
         pred, prob = model.predict(X_test), model.predict_proba(X_test)[:, 1]
@@ -66,10 +66,10 @@ def train(disease):
                      "Recall": recall_score(y_test, pred),
                      "F1": f1_score(y_test, pred),
                      "Test ROC-AUC": roc_auc_score(y_test, prob)})
-        confusion[name] = confusion_matrix(y_test, pred)
+        confusion[name] = prob
     best = max(cv, key=cv.get)  # chosen on training folds only, never on test data
     return {"best": best, "model": models[best], "scores": pd.DataFrame(rows).round(3),
-            "confusion": confusion[best], "X": X, "rows": len(X)}
+            "y_test": y_test.to_numpy(), "prob": confusion[best], "X": X, "rows": len(X)}
 
 
 if __name__ == "__main__":
