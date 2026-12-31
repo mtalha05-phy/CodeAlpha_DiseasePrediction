@@ -7,6 +7,11 @@ from patient data. It compares Logistic Regression, SVM, Random Forest and XGBoo
 
 **Educational use only. This is not a medical diagnosis tool.**
 
+## Features
+- Live risk gauge that updates as values change
+- Explanation of which values move the estimate
+- Adjustable alert threshold, batch CSV scoring and downloadable reports
+
 ## Run
 Needs Python 3.10 or newer (developed on 3.12).
 
