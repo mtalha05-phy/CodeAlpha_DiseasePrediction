@@ -17,6 +17,9 @@ def test_data_and_model(disease):
 def test_app_predicts(disease):
     app = AppTest.from_file("app.py", default_timeout=200).run()
     app.sidebar.radio[0].set_value(disease).run()
-    app.button[0].click().run()
     assert not app.exception
-    assert app.metric[0].value.endswith("%")
+    assert any("aria-label=\"Risk" in m.value for m in app.markdown)
+    box = app.number_input[0]
+    before = box.value
+    box.increment().run()
+    assert app.number_input[0].value > before
